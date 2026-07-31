@@ -1,0 +1,54 @@
+# Visual Studio / MSBuild user state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.DotSettings.user
+_ReSharper*/
+
+# Build, test, package, and acceptance outputs
+artifacts/
+[Bb]in/
+[Oo]bj/
+[Bb]uild/
+TestResults/
+packages/
+*.exe
+*.dll
+*.pdb
+*.cache
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet restore state
+*.nupkg
+*.snupkg
+
+# Local runtime and diagnostic files
+*.log
+*.tmp
+*.temp
+*.bak
+*.pid
+*.dmp
+*.userprefs
+
+# Local environment and signing material
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.snk
+
+# Editors and operating systems
+.idea/
+.vscode/
+.fleet/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{1A9E90C4-0C58-4EA8-8610-EA68E29BEF0B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ScreenCleaningWizard</RootNamespace>
+    <AssemblyName>ScreenCleaningWizard</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\artifacts\build\bin\$(Platform)\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\artifacts\build\bin\$(Platform)\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'x64' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'ARM' ">
+    <PlatformTarget>ARM</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'ARM64' ">
+    <PlatformTarget>ARM64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApplicationStateMachine.cs" />
+    <Compile Include="ApplicationTheme.cs" />
+    <Compile Include="CleaningConfiguration.cs" />
+    <Compile Include="CleaningConfigurationStore.cs" />
+    <Compile Include="CleaningOverlayForm.cs" />
+    <Compile Include="CleaningRunMarker.cs" />
+    <Compile Include="CleaningSession.cs" />
+    <Compile Include="ConfigurationController.cs" />
+    <Compile Include="ConfigurationForm.cs" />
+    <Compile Include="DisplayTarget.cs" />
+    <Compile Include="DeviceCapability.cs" />
+    <Compile Include="HoldToExitTracker.cs" />
+    <Compile Include="InputAggregateCounters.cs" />
+    <Compile Include="FluentControls.cs" />
+    <Compile Include="NativeMethods.cs" />
+    <Compile Include="OperatingSystemPolicy.cs" />
+    <Compile Include="OverlayLifecyclePolicy.cs" />
+    <Compile Include="OverlayProtection.cs" />
+    <Compile Include="PreviewPanel.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StartupOptions.cs" />
+    <Compile Include="StructuredLog.cs" />
+    <Compile Include="ThemePalette.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="Assets\app-icon.ico" />
+    <None Include="Assets\app-icon.png" />
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
